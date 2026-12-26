@@ -25,9 +25,9 @@ Hobby
 
 
 <div style="display: flex; justify-content: space-between; margin-top: 20px;">
-  <img src="/images/misc/web1.png" alt="Hiking Image 1" style="height: 230px; object-fit: cover;">
+  <img src="/images/misc/web1-small.jpg" alt="Hiking Image 1" style="height: 230px; object-fit: cover;">
   <img src="/images/misc/web2.png" alt="Hiking Image 2" style="height: 230px; object-fit: cover;">
-  <img src="/images/misc/web3.png" alt="Hiking Image 3" style="height: 230px; object-fit: cover;">
+  <img src="/images/misc/web3-small.jpg" alt="Hiking Image 3" style="height: 230px; object-fit: cover;">
 </div>
 
 I enjoy hiking. 

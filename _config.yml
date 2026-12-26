@@ -21,7 +21,7 @@ repository               : "cwwangcal/cwwangcal.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "self3.png"
+  avatar           : "self3-small.jpg"
   name             : "Chuwei Wang"
   pronouns         : # example: "she/her"  
   bio              : "PhD Student at Caltech CMS"
