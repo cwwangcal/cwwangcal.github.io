@@ -59,7 +59,7 @@ Selected Recent Works
 ======
 <div style="display: flex; align-items: center; margin-bottom: 2px;">
   <div style="flex: 0 0 250px; padding-right: 20px;">
-    <img src="/images/papers/bh_wkshp.png" alt="Publication Image" style="width: 500px; height: auto;">
+    <img src="/images/papers/bh_wkshp-small.png" alt="Publication Image" style="width: 500px; height: auto;">
   </div>
   <div style="flex: 1;">
     <h3><a href="https://arxiv.org/pdf/2512.01576" target="_blank">

@@ -29,6 +29,10 @@
       });
     });
 
+    /* keep the Back button and other open tabs in step with the last choice */
+    window.addEventListener('pageshow', apply);
+    window.addEventListener('storage', apply);
+
     /* follow the system setting until the visitor uses the button */
     if (system.addEventListener) { system.addEventListener('change', apply); }
   })();
