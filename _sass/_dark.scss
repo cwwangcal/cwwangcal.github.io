@@ -1,0 +1,222 @@
+/* ==========================================================================
+   DARK MODE
+   Active when <html data-theme="dark">; set in _includes/head/theme.html.
+   Screen only, so printing always uses the light colors.
+   ========================================================================== */
+
+$dark-background            : #1b1d21;
+$dark-surface               : #26292e;
+$dark-text                  : #cdd1d6;
+$dark-heading               : #eceef0;
+$dark-muted                 : #a3aab2;
+$dark-border                : #3b4047;
+$dark-link                  : #6cc0da;
+$dark-link-hover            : #a3dcee;
+$dark-accent                : #d9a273;
+
+/* toggle button */
+.masthead__menu {
+  position: relative;
+}
+
+.js .greedy-nav {
+  margin-right: 2.25rem;
+}
+
+/* the menu script loops forever if the site title does not fit beside the
+   buttons; on tiny screens, give back the title's empty right padding */
+@media (max-width: 400px) {
+  .js .masthead__menu-item--lg {
+    padding-right: 0;
+  }
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2.25rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $masthead-link-color;
+  font-size: 1.1rem;
+  text-align: right;
+  cursor: pointer;
+
+  &:hover {
+    color: $masthead-link-color-hover;
+  }
+
+  .no-js & {
+    display: none;
+  }
+
+  .fa-sun {
+    display: none;
+  }
+}
+
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    background-color: $dark-background;
+
+    body {
+      color: $dark-text;
+      background-color: $dark-background;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      color: $dark-heading;
+      border-color: $dark-border;
+    }
+
+    hr,
+    .page__footer,
+    .page__meta,
+    .archive__subtitle,
+    .archive__item,
+    .nav__sub-title {
+      border-color: $dark-border;
+    }
+
+    a {
+      color: $dark-link;
+
+      &:hover {
+        color: $dark-link-hover;
+      }
+    }
+
+    ::selection {
+      color: $dark-background;
+      background: $dark-link;
+    }
+
+    /* masthead */
+    .masthead,
+    .greedy-nav {
+      background: $dark-background;
+      border-color: $dark-border;
+    }
+
+    .greedy-nav a,
+    .theme-toggle {
+      color: $dark-muted;
+
+      &:hover {
+        color: $dark-heading;
+      }
+    }
+
+    .theme-toggle .fa-moon {
+      display: none;
+    }
+
+    .theme-toggle .fa-sun {
+      display: inline-block;
+    }
+
+    /* drop-down menus */
+    .greedy-nav .hidden-links,
+    .author__urls {
+      background: $dark-surface;
+      border-color: $dark-border;
+
+      &:before {
+        border-color: $dark-border transparent;
+      }
+
+      &:after {
+        border-color: $dark-surface transparent;
+      }
+
+      li {
+        border-color: $dark-border;
+      }
+
+      a:hover {
+        background: $dark-border;
+      }
+    }
+
+    /* sidebar */
+    .author__urls {
+      /* a plain list, not a drop-down, on wide screens */
+      @include breakpoint($large) {
+        background: transparent;
+      }
+
+      a {
+        color: $dark-text;
+      }
+    }
+
+    .author__avatar img {
+      border-color: $dark-border;
+    }
+
+    .btn--inverse {
+      color: $dark-text !important;
+      background-color: $dark-surface;
+      border-color: $dark-border !important;
+    }
+
+    .social-icons i {
+      color: $dark-muted;
+    }
+
+    /* secondary text */
+    .page__meta,
+    .page__footer,
+    .page__footer a,
+    .archive__subtitle,
+    .archive__subtitle a,
+    figcaption {
+      color: $dark-muted;
+    }
+
+    .page__footer {
+      background-color: $dark-surface;
+    }
+
+    /* figures are drawn for a white page (some have transparent backgrounds) */
+    .page__content img,
+    .archive img:not(.author__avatar) {
+      background-color: #fff;
+    }
+
+    /* venue names colored inline in the page text */
+    em[style*="8B4513"] {
+      color: $dark-accent !important;
+    }
+
+    /* code, tables, forms, boxes */
+    code,
+    pre,
+    tt,
+    kbd,
+    samp,
+    div.highlighter-rouge,
+    figure.highlight,
+    thead,
+    .toc,
+    .notice,
+    .page__related,
+    input,
+    select,
+    textarea {
+      color: $dark-text;
+      background-color: $dark-surface;
+      border-color: $dark-border;
+    }
+
+    table,
+    th,
+    td {
+      border-color: $dark-border;
+    }
+  }
+}

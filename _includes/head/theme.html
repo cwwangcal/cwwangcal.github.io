@@ -1,0 +1,35 @@
+<!-- Dark mode: runs before the stylesheet loads, so pages do not flash white -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    var system = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function saved() {
+      try { return localStorage.getItem('theme'); } catch (e) { return null; }
+    }
+
+    function apply() {
+      var dark = (saved() || (system.matches ? 'dark' : 'light')) === 'dark';
+      set(dark);
+    }
+
+    function set(dark) {
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      var button = document.getElementById('theme-toggle');
+      if (button) { button.setAttribute('aria-pressed', dark); }
+    }
+
+    apply();
+    document.addEventListener('DOMContentLoaded', function () {
+      apply();
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var dark = root.getAttribute('data-theme') !== 'dark';
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+        set(dark);
+      });
+    });
+
+    /* follow the system setting until the visitor uses the button */
+    if (system.addEventListener) { system.addEventListener('change', apply); }
+  })();
+</script>
